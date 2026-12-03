@@ -200,6 +200,12 @@ body.interior {
 
 		#content {
 
+			position: relative;
+
+			.sidebar {
+				padding-top: 15px;
+			}
+
 			.index-mobile {
 				.article-index {
 					display: block;	
@@ -229,8 +235,6 @@ body.interior {
 					}
 				}
 			}
-
-			position: relative;
 
 			.wrapper {
 				overflow: visible;
