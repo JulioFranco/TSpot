@@ -196,6 +196,12 @@
 
 	// Mobile no usa VARIATIONS
 	@if $isDesk == 'true' {
+		// El layout 2D de las variaciones (top/left absolutos por nth-child) SOLO
+		// debe aplicar por encima de mobile. En anchos de mobile deja mandar a
+		// @include break(mobile) (fila única, en orden del feed). Sin este min-width,
+		// el `top: filaN` por nth-child se filtraba al viewport mobile del CSS desk
+		// (mayor especificidad que el top:0 de break(mobile)) → grid desordenado.
+		@media only screen and (min-width: ($mobile + 1)) {
 		ul.variation-3 {
 			li {
 				height: $tile-height-sec - $tile-padding - 10;
@@ -800,6 +806,7 @@
 				}
 			}//li
 		}//variation-8a
+		}//@media min-width (variations 2D solo sobre mobile)
 	}//desk no usa variations
 
 	@if $isDesk == 'true' {
